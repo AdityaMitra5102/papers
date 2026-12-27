@@ -64,13 +64,13 @@ body.white-paper .pdf-surface canvas{mix-blend-mode:normal}
 .title-page p{font-size:29px;line-height:1.45;letter-spacing:.045em;color:#8b7144;margin:9px 0;overflow-wrap:anywhere}
 .title-page .paper-rule{margin:0 auto 14px}
 .title-motif{width:160px;height:80px;flex-shrink:0;position:relative;overflow:hidden;border-bottom:2px solid #b79a63;margin-bottom:28px}.title-motif::before{content:"";position:absolute;inset:0 0 -80px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#b79a63 0 1deg,transparent 1deg 10deg);mask:radial-gradient(circle,transparent 0 14%,#000 15% 99%,transparent 100%)}.title-motif.bottom{transform:rotate(180deg);margin:29px 0 0}
-.entries{overflow:hidden;flex:1;min-height:0}.toc-entry{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:19px 0;border-bottom:1px solid #bcaa874d;font-family:Georgia,serif}
-.toc-main{min-width:0;flex:1}.toc-name{display:inline;max-width:100%;overflow-wrap:anywhere;color:#27231f;font:29px/1.28 Georgia,serif;text-align:left;border:0;background:none;padding:0;vertical-align:middle}
-button.toc-name:hover{color:#916c34;text-decoration:underline;text-underline-offset:5px}.toc-name:disabled{opacity:1;color:#27231f}.toc-authors{font:21px/1.35 Georgia,serif;color:#756c5e;margin-top:8px;overflow-wrap:anywhere}
-.toc-message,.toc-external{display:block;font:20px/1.35 Georgia,serif;margin-top:6px;overflow-wrap:anywhere}.toc-message{color:#756c5e;font-style:italic}.toc-external{color:#896a35;text-decoration:underline;text-underline-offset:3px}
-.toc-number,.unavailable{font:21px/1.45 Georgia,serif;margin-top:3px;white-space:nowrap;color:#927a50;flex:0 0 116px;text-align:right}.unavailable{color:#ba2323}
-.download-btn{background:none;color:#9a7a43;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:9px;padding:3px 6px;border-radius:4px}.download-btn .icon{width:24px;height:24px;stroke-width:1.7}.download-btn:hover{background:#92743c18;color:#694c1d}
-.toc-entry.notes-entry{margin-top:15px;border-top:2px solid #ae96653d}
+.entries{overflow:hidden;flex:1;min-height:0}.toc-entry{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #bcaa874d;font-family:Georgia,serif}
+.toc-main{min-width:0;flex:1}.toc-name{display:inline;max-width:100%;overflow-wrap:anywhere;color:#27231f;font:23px/1.22 Georgia,serif;text-align:left;border:0;background:none;padding:0;vertical-align:middle}
+button.toc-name:hover{color:#916c34;text-decoration:underline;text-underline-offset:5px}.toc-name:disabled{opacity:1;color:#27231f}.toc-authors{font:17px/1.27 Georgia,serif;color:#756c5e;margin-top:5px;overflow-wrap:anywhere}
+.toc-venue,.toc-message,.toc-external{display:block;font:16px/1.25 Georgia,serif;margin-top:4px;overflow-wrap:anywhere}.toc-venue{color:#756c5e;font-style:italic}.toc-message{color:#756c5e;font-style:italic}.toc-external{color:#896a35;text-decoration:underline;text-underline-offset:3px}
+.toc-number,.unavailable{font:17px/1.35 Georgia,serif;margin-top:3px;white-space:nowrap;color:#927a50;flex:0 0 94px;text-align:right}.unavailable{color:#ba2323}
+.download-btn{background:none;color:#9a7a43;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:5px;padding:2px 4px;border-radius:4px}.download-btn .icon{width:19px;height:19px;stroke-width:1.7}.download-btn:hover{background:#92743c18;color:#694c1d}
+.toc-entry.notes-entry{margin-top:8px;border-top:2px solid #ae96653d}
 .notes-heading{font:25px/1.25 Georgia,serif;color:#32291e;margin:0 0 8px;overflow-wrap:anywhere}.note-item{margin:0;padding:20px 0 18px;border-bottom:1px solid #cbb99c66;overflow-wrap:anywhere}.note-quote{font:25px/1.45 Georgia,serif;margin:10px 0 13px;border-left:6px solid var(--note-color);padding-left:19px;white-space:pre-wrap}.note-meta{font:20px/1.35 Georgia,serif;color:#746957}.note-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}.note-action{color:#967640;background:none;font:20px Georgia,serif;padding:4px 0;text-align:left}.note-action:hover:not(:disabled){text-decoration:underline}.note-action.delete{color:#a27b66}.empty-notes{padding:80px 25px;text-align:center;color:#746957;font:26px/1.55 Georgia,serif}
 .blank-page{background:var(--paper)}
 .corner{position:absolute;width:28px;height:28px;bottom:0;z-index:10;background:linear-gradient(135deg,transparent 50%,#c4b18d66 50%,#e4d4b6aa 70%,#c9b48e9c);clip-path:polygon(100% 0,100% 100%,0 100%);right:0;opacity:.58;cursor:grab;touch-action:none}.corner.prev{left:0;right:auto;transform:scaleX(-1)}.corner:hover{opacity:1}.corner:active{cursor:grabbing}
@@ -308,7 +308,7 @@ async function initialize(){
   const r=await fetch('./list.json',{cache:'no-cache'});if(!r.ok)throw new Error('Manifest HTTP '+r.status);
   const data=await r.json();if(!data||!Array.isArray(data.chapters))throw new Error('Missing chapters array');
   manifest={title:normalize(data.title)||'The Book',subtitle:normalize(data.subtitle),externalLink:resolveExternal(data.external_link),externalLinkDesc:normalize(data.external_link_desc),chapters:data.chapters};setCover();
-  chapters=manifest.chapters.map((c,i)=>({index:i,name:normalize(c?.name)||'Chapter '+(i+1),authors:Array.isArray(c?.authors)?c.authors.map(normalize).filter(Boolean).join(', '):normalize(c?.authors),year:typeof c?.year==='number'&&Number.isFinite(c.year)?String(c.year):normalize(c?.year),message:normalize(c?.message),externalLink:resolveExternal(c?.external_link),source:resolvePdf(c?.link),available:false,count:0,doc:null,start:-1}));
+  chapters=manifest.chapters.map((c,i)=>({index:i,name:normalize(c?.name)||'Chapter '+(i+1),authors:Array.isArray(c?.authors)?c.authors.map(normalize).filter(Boolean).join(', '):normalize(c?.authors),year:typeof c?.year==='number'&&Number.isFinite(c.year)?String(c.year):normalize(c?.year),venue:normalize(c?.venue),message:normalize(c?.message),externalLink:resolveExternal(c?.external_link),source:resolvePdf(c?.link),available:false,count:0,doc:null,start:-1}));
   chapters.forEach(ch=>ch.pending=!!ch.source);
   loadingChapters=chapters.some(ch=>ch.pending);
   // The index is ready as soon as the manifest arrives, independently of PDF.js.
@@ -368,6 +368,7 @@ function tocEntry(item,measuring=false){
   main.append(dl);
  }
  if(ch.authors||ch.year)main.append(el('div','toc-authors',[ch.authors,ch.year].filter(Boolean).join(' · ')));
+ if(ch.venue)main.append(el('div','toc-venue',ch.venue));
  if(ch.message)main.append(el('div','toc-message',ch.message));
  if(ch.externalLink){const link=el('a','toc-external',ch.externalLink);link.href=ch.externalLink;link.target='_blank';link.rel='noopener noreferrer';main.append(link);}
  const unavailable=!ch.pending&&!ch.available;
@@ -402,7 +403,7 @@ function paginate(items,heading,make){
  const limit=m.entries.clientHeight;
  for(const item of items){
   const row=make(item,true);m.entries.append(row);
-  if(group.length&&m.entries.scrollHeight>limit+1){groups.push(group);group=[];m.entries.replaceChildren(row)}
+  if(group.length&&(m.entries.scrollHeight>limit+1||(heading==='Contents'&&group.length>=5))){groups.push(group);group=[];m.entries.replaceChildren(row)}
   group.push(item);
  }
  if(group.length||!groups.length)groups.push(group);$('measure').replaceChildren();return groups;
