@@ -15,6 +15,7 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:disabled{cu
 .toolbar-left{min-width:0}.book-label{font-family:Georgia,serif;font-size:16px;color:#e5d3ac;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(34vw,460px)}
 .icon-btn,.toggle-btn,.nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 11px;background:transparent;color:#d3c4ad;border:1px solid transparent;border-radius:5px;white-space:nowrap;transition:background .2s,border-color .2s}
 .icon-btn:hover:not(:disabled),.toggle-btn:hover:not(:disabled),.nav-btn:hover:not(:disabled){background:#ffffff0b;border-color:#ffffff16;color:#ffdf9c}
+#toolbar-external{display:block;min-width:0;max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;border:1px solid #947644;color:#e8cf96;background:#252019;padding:7px 11px;border-radius:4px;font-family:Georgia,serif;text-align:center}#toolbar-external:hover{background:#40321e;color:#fff0c6}@media(max-width:720px){#toolbar-external{max-width:34vw;font-size:12px;padding:6px 8px}}
 .icon{width:19px;height:19px;display:inline-block;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .toggle-btn[aria-pressed="true"]{color:#e9c783}.switch-track{display:inline-flex;width:33px;height:18px;padding:3px;background:#625e56;border-radius:20px;align-items:center}.switch-track::after{content:"";display:block;width:12px;height:12px;background:#ede9df;border-radius:50%;transition:transform .2s}.toggle-btn[aria-pressed="true"] .switch-track{background:#a47f42}.toggle-btn[aria-pressed="true"] .switch-track::after{transform:translateX(15px)}
 #stage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#70624a #211f1c}
@@ -112,6 +113,8 @@ box-shadow:inset 0 0 0 1px #514534,inset 0 0 14px 3px #000b,3px 3px 8px #0008;te
 .cover-divider{flex:none;width:24%;height:1px;background:var(--foil)}
 #resume{position:absolute;right:-53px;top:var(--bookmark-top,42%);width:73px;height:33px;z-index:-1;filter:drop-shadow(1px 3px 3px #0009);border:none;clip-path:polygon(0 0,100% 0,84% 50%,100% 100%,0 100%);background:linear-gradient(0deg,#6d4a20,#b68b45 14%,#e4c78c 49%,#a98243 85%,#e0bd7e);color:#33220e;display:flex;align-items:center;justify-content:flex-end;padding-right:17px;transition:transform .2s}
 #resume:hover,#resume:focus-visible{transform:translateX(7px);background:linear-gradient(0deg,#765222,#d1a560 14%,#ffe1a4 49%,#b88c48 85%,#efcc8e)}#resume .icon{width:19px;height:19px}
+#cover-external{position:absolute;z-index:2;left:52.5%;right:auto;top:72%;transform:translate(-50%,-50%);width:max-content;max-width:69%;padding:.4em .85em;border:1px solid #b9985c;border-radius:3px;background:linear-gradient(135deg,#252019,#141310);color:#e8cf96;text-align:center;text-decoration:none;font-family:Georgia,serif;font-size:clamp(10px,calc(var(--pw)*.032),18px);line-height:1.2;overflow-wrap:anywhere;box-shadow:0 2px 5px #0008}
+#cover-external:hover{background:#40321e;color:#fff0c6}#cover.opening + #cover-external{visibility:hidden}
 #cover-status{position:absolute;left:-25px;right:-25px;top:calc(100% + 25px);text-align:center;color:#b9ad99;font-size:13px;letter-spacing:.02em;pointer-events:none}
 #nav{flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:13px;min-height:62px;padding:8px 16px 13px;z-index:20}
 .nav-group{gap:5px}.nav-btn{min-width:36px;padding:8px}.nav-btn .icon{width:21px;height:21px}
@@ -138,6 +141,7 @@ box-shadow:inset 0 0 0 1px #514534,inset 0 0 14px 3px #000b,3px 3px 8px #0008;te
       <button class="icon-btn" id="contents-btn" title="Contents" aria-label="Contents" data-icon="list"></button>
       <span class="book-label" id="book-label"></span>
     </div>
+    <a id="toolbar-external" target="_blank" rel="noopener noreferrer" hidden></a>
     <div class="toolbar-right">
       <button class="toggle-btn" id="paper-toggle" aria-pressed="false" title="Switch between ivory and original white paper"><span data-icon="paper"></span><span class="label-text" id="paper-label">Ivory paper</span></button>
       <button class="toggle-btn" id="highlights-toggle" aria-pressed="true" title="Show or hide highlights"><span data-icon="highlighter"></span><span class="label-text">Highlights</span><span class="switch-track" aria-hidden="true"></span></button>
@@ -164,6 +168,7 @@ box-shadow:inset 0 0 0 1px #514534,inset 0 0 14px 3px #000b,3px 3px 8px #0008;te
               <div class="cover-lettering"><h1 id="cover-title">The Book</h1><i class="cover-divider"></i><p id="cover-subtitle"></p></div>
             </div>
           </button>
+          <a id="cover-external" target="_blank" rel="noopener noreferrer" hidden></a>
           <div id="cover-status" role="status">Loading book…</div>
         </div>
       </div>
@@ -254,6 +259,7 @@ async function probeChapter(ch){
 function setCover(){
  $('cover-title').textContent=manifest.title;$('cover-subtitle').textContent=manifest.subtitle;
  $('cover-subtitle').hidden=!manifest.subtitle;document.querySelector('.cover-divider').hidden=!manifest.subtitle;
+ for(const id of ['cover-external','toolbar-external']){const external=$(id);external.hidden=!(manifest.externalLink&&manifest.externalLinkDesc);external.textContent=manifest.externalLinkDesc||'';external.title=manifest.externalLinkDesc||'';if(!external.hidden)external.href=manifest.externalLink;else external.removeAttribute('href');}
  $('book-label').textContent=manifest.title;document.title=manifest.title;requestAnimationFrame(fitCover);
 }
 function fitCover(){
@@ -269,7 +275,7 @@ async function initialize(){
  try{
   const r=await fetch('./list.json',{cache:'no-cache'});if(!r.ok)throw new Error('Manifest HTTP '+r.status);
   const data=await r.json();if(!data||!Array.isArray(data.chapters))throw new Error('Missing chapters array');
-  manifest={title:normalize(data.title)||'The Book',subtitle:normalize(data.subtitle),chapters:data.chapters};setCover();
+  manifest={title:normalize(data.title)||'The Book',subtitle:normalize(data.subtitle),externalLink:resolveExternal(data.external_link),externalLinkDesc:normalize(data.external_link_desc),chapters:data.chapters};setCover();
   chapters=manifest.chapters.map((c,i)=>({index:i,name:normalize(c?.name)||'Chapter '+(i+1),authors:Array.isArray(c?.authors)?c.authors.map(normalize).filter(Boolean).join(', '):normalize(c?.authors),year:typeof c?.year==='number'&&Number.isFinite(c.year)?String(c.year):normalize(c?.year),message:normalize(c?.message),externalLink:resolveExternal(c?.external_link),source:resolvePdf(c?.link),available:false,count:0,doc:null,start:-1}));
   $('cover-status').textContent='Preparing pages…';
   if(chapters.some(ch=>ch.source)){
