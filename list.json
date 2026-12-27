@@ -1,0 +1,161 @@
+{
+  "title": "Works of Aditya Mitra",
+  "subtitle": "Publications and preprints",
+  "chapters": [
+    {
+      "year": 2026,
+      "name": "Passkey in the Wooden Horse: A Deep Dive into Trojan Based Compromise of Passwordless Credentials",
+      "authors": ["Aditya Mitra", "Devi Priya VS", "Sibi Chakkaravarthy S", "Anisha Ghosh", "Mohammad Alshehri"],
+      "link": "",
+      "message": "Unavailable due to cyberattack on Springer Nature",
+      "external_link": "https://doi.org/10.1007/s11235-026-01496-y"
+    },
+    {
+      "year": 2026,
+      "name": "Beyond the Trust Boundary: A Critical Reassessment of the FIDO2 Threat Model",
+      "authors": ["Aditya Mitra", "Kolluru Sai Abhiram", "Sibi Chakkaravarthy Sethuraman", "Anitha S"],
+      "link": "beyondtrustfido2.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2609.03789"
+    },
+    {
+      "year": 2026,
+      "name": "SSHafe: A Real-Time SSH Brute Force Attack Detection and Novel Credential Rotation Standard",
+      "authors": ["Aditya Mitra", "Amar Kumar Mandal", "Amaan Shah", "Iqra Naz", "Emrullah Fatih Yetkin", "Tuğçe Ballı"],
+      "link": "sshafe.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2608.09066"
+    },
+    {
+      "year": 2026,
+      "name": "SFDS: Selective File Disclosure System",
+      "authors": ["Aditya Mitra", "Quazi Fariha Tasnim", "Hristina Mihajloska Trpcheska"],
+      "link": "sfds.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2607.09370"
+    },
+    {
+      "year": 2026,
+      "name": "BIDO: A Biometric Identity Online Authentication Framework",
+      "authors": ["Aditya Mitra", "Sibi Chakkaravarthy S", "Srinivas Kankanala"],
+      "link": "bido.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2605.16908"
+    },
+    {
+      "year": 2026,
+      "name": "/dev/SDB: Software Defined Boot, A Novel Standard for Diskless Booting Anywhere and Everywhere",
+      "authors": ["Aditya Mitra", "Hamza Haroon", "Amaan Shah", "Mohammad Elham Rasooli", "Bogdan Itsam Dorantes Nikolaev", "Tuğçe Ballı"],
+      "link": "sdb.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2601.20629"
+    },
+    {
+      "year": 2025,
+      "name": "Verifiable Passkey: The Decentralized Authentication Standard",
+      "authors": ["Aditya Mitra", "Sibi Chakkaravarthy Sethuraman"],
+      "link": "vpass.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2512.21663"
+    },
+    {
+      "year": 2025,
+      "name": "CAHICHA: Computer Automated Hardware Interaction Test to Tell Computer and Humans Apart",
+      "authors": ["Aditya Mitra", "Sibi Chakkaravarthy Sethuraman", "Devi Priya VS"],
+      "link": "cahicha.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2511.07841"
+    },
+    {
+      "year": 2025,
+      "name": "The Qey: Implementation and Performance Study of Post Quantum Cryptography in FIDO2",
+      "authors": ["Aditya Mitra", "Sibi Chakkaravarthy Sethuraman"],
+      "link": "qey.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2510.21353"
+    },
+    {
+      "year": 2025,
+      "name": "Blind Eye: Motion and Obstacle Detection Leveraging Wi-Fi",
+      "authors": ["Aditya Mitra", "Anisha Ghosh", "Sibi Chakkaravarthy Sethuraman", "Devi Priya VS", "Rakesh Thoppaen Suresh Babu"],
+      "link": "blindeye.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2502.07493"
+    },
+    {
+      "year": 2024,
+      "name": "TUSH-Key: Transferable User Secrets on Hardware Key",
+      "authors": ["Sibi Chakkaravarthy Sethuraman", "Aditya Mitra", "Anisha Ghosh", "Rakesh Thoppaen Suresh Babu"],
+      "link": "tushkey.pdf",
+      "external_link": "https://doi.org/10.1109/ICPADS63350.2024.00032"
+    },
+    {
+      "year": 2024,
+      "name": "Colaboot: A Cloud-based Diskless PC Booting Mechanism",
+      "authors": ["Aditya Mitra", "Anisha Ghosh", "Sibi Chakkaravarthy Sethuraman"],
+      "link": "colaboot.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2408.04977"
+    },
+    {
+      "year": 2024,
+      "name": "Conceptual Design and Implementation of FIDO2 Compatible Smart Card for Decentralized Financial Transaction System",
+      "authors": ["Anisha Ghosh", "Aditya Mitra", "Sibi Chakkaravarthy Sethuraman", "Aswani Kumar Cherukuri"],
+      "link": "payments.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2408.04977"
+    },
+    {
+      "year": 2024,
+      "name": "Saila: Human Interface Device (HID) Injection Protection with Smart Phone Based Passwordless Security",
+      "authors": ["Anisha Ghosh", "Aditya Mitra", "Sibi Chakkaravarthy S", "Devi Priya VS", "Anitha S", "Rakesh Thoppaen Suresh Babu"],
+      "link": "saila.pdf",
+      "external_link": "https://doi.org/10.1109/ICDCSW63686.2024.00023"
+    },
+    {
+      "year": 2024,
+      "name": "FIDO2: A Comprehensive Study on Passwordless Authentication",
+      "authors": ["Aditya Mitra", "Anisha Ghosh"],
+      "link": "fido2.pdf",
+      "external_link": "https://doi.org/10.9790/9622-14075863"
+    },
+    {
+      "year": 2024,
+      "name": "Conceptual Design and Implementation of FIDO2 Compatible Smart Medical Card for Healthcare Information System",
+      "authors": ["Aswani Kumar Cherukuri", "Rishita Shaw", "Anisha Ghosh", "Aditya Mitra", "Sibi Chakkaravarthy S", "Firuz Kamalov"],
+      "link": "med.pdf",
+      "external_link": "https://doi.org/10.1504/ijccbs.2024.10064420"
+    },
+    {
+      "year": 2024,
+      "name": "MERP: Metaverse Extended Reality Portal",
+      "authors": ["Anisha Ghosh", "Aditya Mitra", "Anik Saha", "Sibi Chakkaravarthy Sethuraman", "Anitha Subramanian"],
+      "link": "merp.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2402.05592"
+    },
+    {
+      "year": 2023,
+      "name": "A Study on Android Malware Detection Using Machine Learning Algorithms",
+      "authors": ["K. S. Ujjwal Reddy", "Sibi Chakkaravarthy S", "M. Gopinath", "Aditya Mitra"],
+      "link": "android_malware.pdf",
+      "external_link": "https://doi.org/10.1007/978-3-031-35078-8_20"
+    },
+    {
+      "year": 2023,
+      "name": "MetaSecure: A Passwordless Authentication for the Metaverse",
+      "authors": ["Sibi Chakkaravarthy Sethuraman", "Aditya Mitra", "Anisha Ghosh", "Gautam Galada", "Anitha Subramanian"],
+      "link": "metasecure.pdf",
+      "external_link": "https://doi.org/10.48550/arXiv.2301.01770"
+    },
+    {
+      "year": 2022,
+      "name": "Metakey: A Novel and Seamless Passwordless Multifactor Authentication for Metaverse",
+      "authors": ["Sibi Chakkaravarthy Sethuraman", "Aditya Mitra", "Gautam Galada", "Anisha Ghosh", "Anitha Subramanian"],
+      "link": "metakey.pdf",
+      "external_link": "https://doi.org/10.1109/iSES54909.2022.00148"
+    },
+    {
+      "year": 2022,
+      "name": "A Potable Water Location Tagging System for Victims of Natural Calamities",
+      "authors": ["Aditya Mitra", "Karthikeyan Saminathan", "Sibi Chakkaravarthy Sethuraman", "Meenalosini Vimal Cruz", "G. Pandiya Rajan", "Sundaram Sankar Ganesh"],
+      "link": "water.pdf",
+      "external_link": "https://doi.org/10.1016/j.envc.2022.100617"
+    },
+    {
+      "year": 2022,
+      "name": "Loki: A Physical Security Key Compatible IoT Based Lock for Protecting Physical Assets",
+      "authors": ["Sibi Chakkaravarthy Sethuraman", "Aditya Mitra", "Kuan-Ching Li", "Anisha Ghosh", "M. Gopinath", "Nitin Sukhija"],
+      "link": "loki.pdf",
+      "external_link": "https://doi.org/10.1109/ACCESS.2022.3216665"
+    }
+  ]
+}
